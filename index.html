@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تصنيفات مملكة ماريجوا</title>
+  <link rel="icon" href="ايقونة.jpg" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tajawal', sans-serif;
+      background-color: #f5f9fc;
+      color: #1b2a41;
+      transition: all 0.4s ease;
+    }
+
+    .dark-mode {
+      background-color: #0d1117;
+      color: #e6edf3;
+    }
+
+    .dark-mode header {
+      background: linear-gradient(to bottom, #1f2a37 60%, #111827);
+      border-bottom: 2px solid #374151;
+    }
+
+    .dark-mode .level-item {
+      background-color: #1f2937;
+      border-color: #3b82f6;
+      color: #f9fafb;
+    }
+
+    .dark-mode footer {
+      border-top: 1px solid #374151;
+      color: #9ca3af;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px 30px;
+      background: linear-gradient(to bottom, #87ceeb 60%, #4682b4);
+      border-bottom: 3px solid #4682b4;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin: 0;
+      color: #fff;
+      text-shadow: 0 0 10px #87ceeb;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1.2em;
+      color: #f0f8ff;
+    }
+
+    .main-button {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #3b82f6;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+      margin: 10px;
+      font-size: 1em;
+    }
+
+    .main-button:hover {
+      background-color: #2563eb;
+      transform: scale(1.05);
+    }
+
+    .toggle-mode {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 10px 18px;
+      background-color: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1000;
+    }
+
+    .toggle-mode:hover {
+      background-color: #2563eb;
+    }
+
+    .container {
+      max-width: 800px; /* أقل عرض أكبر تناسق عمودي */
+      margin: auto;
+      padding: 20px;
+    }
+
+    .levels-section {
+      display: flex;
+      flex-direction: column;
+      gap: 15px; /* المسافة بين الصناديق */
+    }
+
+    .level-item {
+      background-color: #ffffff;
+      border: 2px solid #87ceeb;
+      padding: 15px 20px; /* تقليل المساحة الفارغة */
+      border-radius: 12px;
+      text-align: right;
+      font-size: 1em;
+      font-weight: normal;
+      box-shadow: 0 3px 8px rgba(135, 206, 235, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .level-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 12px rgba(135, 206, 235, 0.4);
+    }
+
+    .level-title {
+      font-weight: bold;
+      font-size: 1.15em;
+      margin-bottom: 5px;
+      color: #1b2a41;
+    }
+
+    .dark-mode .level-title {
+      color: #f9fafb;
+    }
+
+    .level-desc {
+      font-size: 0.93em;
+      color: #555;
+    }
+
+    .dark-mode .level-desc {
+      color: #A8D0FF;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      border-top: 1px solid #ccc;
+      margin-top: 30px;
+      color: #555;
+    }
+
+    footer span {
+      color: #4682b4;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>تصنيفات مملكة ماريجوا</h1>
+  <p>『MIGORYA ◜🪽◞』</p>
+  <div style="margin-top: 20px;">
+    <a href="index.html" class="main-button">الصفحة الرئيسية</a>
+    <a href="index2.html" class="main-button">القوانين</a>
+  </div>
+</header>
+
+<button class="toggle-mode" onclick="toggleMode()" id="mode-toggle">
+  <i class="fas fa-moon"></i> وضع مظلم
+</button>
+
+<div class="container">
+  <div class="levels-section">
+    <div class="level-item">
+      <div class="level-title">〄↫ نظـام تصنيف النقابات 🪽</div>
+      <div class="level-desc">↫ تصنيف النقابات يعتمد على قوتها، ولكل تصنيف شروط محددة وامتيازات. التصنيفات المُعتمدة هي أربع درجات.</div>
+    </div>
+
+    <div class="level-item">
+      <div class="level-title">┋التصنيفات 🏅┋</div>
+      <div class="level-desc">
+        ↫ المستوى S: نقابات قوية<br>
+        ↫ المستوى A: نقابات شبه قوية<br>
+        ↫ المستوى B: نقابات متوسطة<br>
+        ↫ المستوى C: نقابات ضعيفة
+      </div>
+    </div>
+
+    <div class="level-item">
+      <div class="level-title">┋شروط التصنيفات 🗞┋</div>
+      <div class="level-desc">
+        <strong>↫ المستوى S 🦁:</strong>
+        <ul>
+          <li>تفاعل فوق 16 ألف (بدون سبام).</li>
+          <li>+250 عضو مع تجديد المتفاعلين.</li>
+          <li>مشرفون فوق 30.</li>
+          <li>فروع قوية.</li>
+          <li>احترام قوانين المملكة.</li>
+        </ul>
+        <strong>↫ المستوى A 🐺:</strong>
+        <ul>
+          <li>تفاعل فوق 14 ألف.</li>
+          <li>+200 عضو مع تجديد المتفاعلين.</li>
+          <li>مشرفون فوق 25.</li>
+          <li>فروع جيدة.</li>
+          <li>احترام القوانين.</li>
+        </ul>
+        <strong>↫ المستوى B 🦅:</strong>
+        <ul>
+          <li>تفاعل فوق 12 ألف.</li>
+          <li>+150 عضو مع تجديد المتفاعلين.</li>
+          <li>مشرفون فوق 20.</li>
+          <li>فروع متوسطة.</li>
+          <li>احترام القوانين.</li>
+        </ul>
+        <strong>↫ المستوى C 🦊:</strong>
+        <ul>
+          <li>تفاعل فوق 10 آلاف.</li>
+          <li>أقل من 120 عضو.</li>
+          <li>15 مشرف أو أقل.</li>
+          <li>فروع متوسطة أو ضعيفة.</li>
+          <li>احترام القوانين.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="level-item">
+      <div class="level-title">〄↫ المؤسس: مايكي 👑</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 <span>مملكة ماريجوا</span> - جميع الحقوق محفوظة
+</footer>
+
+<script>
+  function toggleMode() {
+    const body = document.body;
+    const icon = document.querySelector('#mode-toggle i');
+    const label = document.querySelector('#mode-toggle');
+
+    if (body.classList.contains("dark-mode")) {
+      body.classList.remove("dark-mode");
+      icon.className = "fas fa-moon";
+      label.innerHTML = '<i class="fas fa-moon"></i> وضع مظلم';
+    } else {
+      body.classList.add("dark-mode");
+      icon.className = "fas fa-sun";
+      label.innerHTML = '<i class="fas fa-sun"></i> وضع نهاري';
+    }
+  }
+</script>
+
+</body>
+</html>
