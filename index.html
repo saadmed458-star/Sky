@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MIGORYA KINGDOM</title>
+  <link rel="icon" href="ايقونة.jpg" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tajawal', sans-serif;
+      background-color: #f5f9fc;
+      color: #1b2a41;
+      transition: all 0.4s ease;
+    }
+
+    .dark-mode {
+      background-color: #0d1117;
+      color: #e6edf3;
+    }
+
+    .dark-mode header {
+      background: linear-gradient(to bottom, #1f2a37 60%, #111827);
+      border-bottom: 2px solid #374151;
+    }
+
+    .dark-mode .rank-card {
+      background-color: #1f2937;
+      border-color: #3b82f6;
+      color: #f9fafb;
+    }
+
+    .dark-mode footer {
+      border-top: 1px solid #374151;
+      color: #9ca3af;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px 30px;
+      background: linear-gradient(to bottom, #4682ba 60%, #4682b4);
+      border-bottom: 3px solid #4682b4;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin: 0;
+      color: #fff;
+      text-shadow: 0 0 10px #87ceeb;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1.2em;
+      color: #f0f8ff;
+    }
+
+    .main-button {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #3b82f6;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+      margin: 10px;
+      font-size: 1em;
+    }
+
+    .main-button:hover {
+      background-color: #2563eb;
+      transform: scale(1.05);
+    }
+
+    .toggle-mode {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 10px 18px;
+      background-color: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1000;
+    }
+
+    .toggle-mode:hover {
+      background-color: #2563eb;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .section {
+      margin-bottom: 50px;
+    }
+
+    .section h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #1e3a5f;
+    }
+
+    .dark-mode .section h2 {
+      color: #60a5fa;
+    }
+
+    .ranks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .rank-card {
+      background-color: #ffffff;
+      border: 2px solid #87ceeb;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1.05em;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(135, 206, 235, 0.2);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .rank-card img {
+      width: 100%;
+      height: 200px;
+      max-width: 350px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .rank-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(135, 206, 235, 0.4);
+    }
+
+    .rank-desc {
+      font-size: 0.9em;
+      font-weight: normal;
+      color: #555;
+    }
+
+    .dark-mode .rank-desc {
+      color: #bbb;
+    }
+
+    .rank-more {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.85em;
+      color: #666;
+    }
+
+    .dark-mode .rank-more {
+      color: #aaa;
+    }
+
+    .show-more-btn {
+      margin-top: 10px;
+      display: inline-block;
+      background-color: transparent;
+      border: 1px solid #3b82f6;
+      color: #3b82f6;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85em;
+      transition: 0.3s;
+    }
+
+    .show-more-btn:hover {
+      background-color: #3b82f6;
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      border-top: 1px solid #ccc;
+      margin-top: 30px;
+      color: #555;
+    }
+
+    footer span {
+      color: #4682b4;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ملاحظه : يرجى تشغيل وضع اليل</h1>
+  <p> ماريجوا مجتمع منظم يضم محبي الأنمي والثقافة، يجمعهم الشغف في بيئة تفاعلية تحترم التنوع وتقدّر الإبداع.
+يضم أكثر من 18+ نقابة مصنّفة وفق النشاط، بإشراف فريق إداري يضم أكثر من 1024 عضوًا يعملون على تنسيق الفعاليات والمسابقات بشكل منتظم.
+يوفر المجتمع نظام رتب يعكس مساهمات الأعضاء، إلى جانب دعم مستمر للمجالات الإبداعية المسابقات والتفاعل والتقاشات بين الفانز .
+نطمح إلى بناء مساحة عربية مشتركة تُعزز التفاعل وتصنع تجارب تُحفظ في الذاكرة.  </p>
+
+  <div style="margin-top: 20px;">
+    <a href="https://candid-salamander-429103.netlify.app/" class="main-button">صفحة الإنجازات</a>
+    <a href="https://merry-speculoos-00d150.netlify.app/" class="main-button">صفحة القوانين</a>
+    <a href="https://verdant-nougat-42bba6.netlify.app/" class="main-button">صفحة التصنيفات</a>
+    <a href="https://visionary-torrone-a0ba82.netlify.app/" class="main-button">صفحة الدعم الفني</a>
+  </div>
+</header>
+
+<button class="toggle-mode" onclick="toggleMode()" id="mode-toggle">
+  <i class="fas fa-moon"></i> وضع مظلم
+</button>
+
+<div class="container">
+
+  <!-- الادارة العليا -->
+  <div class="section">
+    <h2>الرتب العليا</h2>
+    <div class="ranks-grid">
+      <div class="rank-card">
+        <img src="https://i.top4top.io/p_36357opcw0.jpg" alt="ارثر"> 
+        <p class="rank-desc">{أيـمـو}</p>
+        <p class="rank-more">الحاكم الأعلى المملكه والمسئول عن الأوضاع في النقابات</p>
+        <button class="show-more-btn" onclick="toggleMore(this)">عرض المزيد</button>
+      </div>
+      <div class="rank-card">
+        <img src="https://c.top4top.io/p_3635vay230.jpg" alt="ايرين">
+        <p class="rank-desc">{مايكي}</p>
+        <p class="rank-more">مؤسس جميع النقابات والمسؤول عن جميع الأشياء الخاصة بالمملكة , و مسؤول جميع النقابات , و هو المسؤول عن انشاء النقابات و فروعها</p>
+        <button class="show-more-btn" onclick="toggleMore(this)">عرض المزيد</button>
+      </div>
+       <div class="rank-card">
+        <img src="https://i.top4top.io/p_3635caimc2.jpg" alt="شادو">
+        <p class="rank-desc">{ثورفين}</p>
+        <p class="rank-more">المساعد الاول  وهو المسؤول الثاني بالمملكة ومسؤول الزيارات الخاصة بالمملكة</p>
+        <button class="show-more-btn" onclick="toggleMore(this)">عرض المزيد</button>
+      </div>
+      <div class="rank-card">
+        <img src="https://h.top4top.io/p_36352jl5w0.jpg" alt="هيلد">
+        <p class="rank-desc">{أسـتـا}</p>
+        <p class="rank-more">المسؤول عن جميع وضع النقابات و قوانين و تنظيم شؤون المملكة</p>
+        <button class="show-more-btn" onclick="toggleMore(this)">عرض المزيد</button>
+      </div>
+    </div>
+  </div>
+  <!-- الدوقات -->
+  <div class="section">
+    <h2>الأمراء</h2>
+      <div class="rank-card"><img src="https://f.top4top.io/p_3635jxeek6.jpg"> 
+        <p class="rank-desc">❐ لـيـفـاي</p>
+      </div>
+    </div>
+  </div>
+    </div>
+  </div>
+
+</div>
+  <!-- الدوقات -->
+  <div class="section">
+    <h2>الدوقات</h2>
+    <div class="ranks-grid">
+        <div class="rank-card"><img src="https://f.top4top.io/p_36355uooa5.jpg"> 
+        <p class="rank-desc">❐ شـيـزوكـو</p>
+        
+</div>
+
+<footer>
+  &copy; 2025 <span>مملكة مـاريــجــوا</span> - جميع الحقوق محفوظة
+</footer>
+
+<script>
+  function toggleMode() {
+    const body = document.body;
+    const label = document.querySelector('#mode-toggle');
+
+    const icon = document.querySelector('#mode-toggle i');
+    
+    if (body.classList.contains("dark-mode")) {
+      body.classList.remove("dark-mode");
+      icon.className = "fas fa-moon";
+      label.innerHTML = '<i class="fas fa-moon"></i> وضع مظلم';
+    } else {
+      body.classList.add("dark-mode");
+      icon.className = "fas fa-sun";
+      label.innerHTML = '<i class="fas fa-sun"></i> وضع نهاري';
+    }
+  }
+
+  function toggleMore(btn) {
+    const moreText = btn.previousElementSibling;
+    if (moreText.style.display === "none" || moreText.style.display === "") {
+      moreText.style.display = "block";
+      btn.textContent = "إخفاء التفاصيل";
+    } else {
+      moreText.style.display = "none";
+      btn.textContent = "عرض المزيد";
+    }
+  }
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
